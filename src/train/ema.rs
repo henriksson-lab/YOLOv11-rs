@@ -1,4 +1,4 @@
-use burn::module::{AutodiffModule, ModuleMapper, ModuleVisitor, Param, ParamId};
+use burn::module::{Module, ModuleMapper, ModuleVisitor, Param, ParamId};
 use burn::prelude::*;
 use burn::tensor::container::TensorContainer;
 
@@ -40,14 +40,14 @@ impl ModuleMapper for EmaMapper {
 }
 
 /// Exponential Moving Average of model parameters.
-pub struct EMA<M: AutodiffModule> {
+pub struct EMA<M: Module> {
     shadow: M,
     decay: f64,
     tau: f64,
     updates: usize,
 }
 
-impl<M: AutodiffModule> EMA<M> {
+impl<M: Module> EMA<M> {
     pub fn new(model: &M, decay: f64, tau: f64) -> Self {
         // `valid` also gives running states independent storage. A plain clone
         // would share BatchNorm RunningState buffers with the training model.

@@ -1,6 +1,6 @@
 use anyhow::{Context, Result};
 use burn::grad_clipping::GradientClippingConfig;
-use burn::module::{AutodiffModule, ParamGroup};
+use burn::module::{Module, ParamGroup};
 use burn::optim::{decay::WeightDecayConfig, GradientsAccumulator, GradientsParams, SgdConfig};
 use burn::prelude::*;
 use indicatif::{ProgressBar, ProgressStyle};
@@ -432,16 +432,18 @@ pub fn train_with_stores_and_test(
     let gradient_clipping = options
         .gradient_clip
         .map(|limit| GradientClippingConfig::Norm(limit).init());
-    let mut optimizer_config = SgdConfig::new().with_momentum(Some(momentum.clone()));
+    let optimizer_config = SgdConfig::new().with_momentum(Some(momentum.clone()));
     if let Some(limit) = options.gradient_clip {
         anyhow::ensure!(
             limit.is_finite() && limit > 0.0,
             "gradient clip must be positive"
         );
-        optimizer_config =
-            optimizer_config.with_gradient_clipping(Some(GradientClippingConfig::Norm(limit)));
     }
-    let mut optimizer = optimizer_config.init().with_group(
+    let mut optimizer = optimizer_config.init();
+    if let Some(clipping) = &gradient_clipping {
+        optimizer = optimizer.with_grad_clipping(clipping.clone());
+    }
+    let mut optimizer = optimizer.with_group(
         ParamGroup::from_predicate("weight"),
         SgdConfig::new()
             .with_weight_decay(Some(WeightDecayConfig {

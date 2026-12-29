@@ -1,8 +1,8 @@
 use anyhow::Result;
 use burn::prelude::*;
-#[cfg(any(feature = "cuda", feature = "libtorch"))]
+#[cfg(feature = "cuda")]
 use burn::tensor::DeviceIndex;
-#[cfg(not(any(feature = "cuda", feature = "libtorch")))]
+#[cfg(not(feature = "cuda"))]
 use burn::tensor::DeviceKind;
 use clap::{Parser, Subcommand};
 
@@ -143,18 +143,14 @@ fn main() -> Result<()> {
         println!("Wrote {output}");
         return Ok(());
     }
-    #[cfg(feature = "libtorch")]
-    let device = Device::libtorch_cuda(DeviceIndex::Default);
-    #[cfg(all(feature = "cuda", not(feature = "libtorch")))]
+    #[cfg(feature = "cuda")]
     let device = Device::cuda(DeviceIndex::Default);
-    #[cfg(not(any(feature = "cuda", feature = "libtorch")))]
+    #[cfg(not(feature = "cuda"))]
     let device = Device::wgpu(DeviceKind::DefaultDevice);
 
-    #[cfg(feature = "libtorch")]
-    println!("Using device: LibTorch CUDA");
-    #[cfg(all(feature = "cuda", not(feature = "libtorch")))]
+    #[cfg(feature = "cuda")]
     println!("Using device: CUDA");
-    #[cfg(not(any(feature = "cuda", feature = "libtorch")))]
+    #[cfg(not(feature = "cuda"))]
     println!("Using device: Wgpu");
 
     train::util::setup_seed();

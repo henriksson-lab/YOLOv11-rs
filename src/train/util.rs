@@ -166,7 +166,7 @@ mod tests {
     fn clip_gradients_returns_burn_norm_clipping_config() {
         match clip_gradients(10.0) {
             GradientClippingConfig::Norm(value) => assert!((value - 10.0).abs() < f32::EPSILON),
-            GradientClippingConfig::Value(_) => panic!("clip_gradients should use norm clipping"),
+            _ => panic!("clip_gradients should use norm clipping"),
         }
     }
 

@@ -68,18 +68,14 @@ fn main() -> Result<()> {
         bail!("batch size and iterations must be positive");
     }
 
-    #[cfg(feature = "libtorch")]
-    let device = Device::libtorch_cuda(burn::tensor::DeviceIndex::Default).autodiff();
-    #[cfg(all(feature = "cuda", not(feature = "libtorch")))]
+    #[cfg(feature = "cuda")]
     let device = Device::cuda(burn::tensor::DeviceIndex::Default).autodiff();
-    #[cfg(not(any(feature = "cuda", feature = "libtorch")))]
+    #[cfg(not(feature = "cuda"))]
     let device = Device::wgpu(burn::tensor::DeviceKind::DefaultDevice).autodiff();
 
-    #[cfg(feature = "libtorch")]
-    let backend = "libtorch-cuda";
-    #[cfg(all(feature = "cuda", not(feature = "libtorch")))]
+    #[cfg(feature = "cuda")]
     let backend = "cubecl-cuda";
-    #[cfg(not(any(feature = "cuda", feature = "libtorch")))]
+    #[cfg(not(feature = "cuda"))]
     let backend = "wgpu";
 
     device.seed(0);

@@ -46,16 +46,16 @@ impl DarkFPN {
 
         let up5 = interpolate(
             p5.clone(),
-            [p4h, p4w],
-            InterpolateOptions::new(burn::tensor::ops::InterpolateMode::Nearest),
+            InterpolateOptions::new(burn::tensor::ops::InterpolateMode::Nearest)
+                .with_output_size([p4h, p4w]),
         );
         let p4_out = Tensor::cat(vec![up5, p4], 1);
         let p4_out = self.h1.forward(p4_out);
 
         let up4 = interpolate(
             p4_out.clone(),
-            [p3h, p3w],
-            InterpolateOptions::new(burn::tensor::ops::InterpolateMode::Nearest),
+            InterpolateOptions::new(burn::tensor::ops::InterpolateMode::Nearest)
+                .with_output_size([p3h, p3w]),
         );
         let p3_out = Tensor::cat(vec![up4, p3], 1);
         let p3_out = self.h2.forward(p3_out);
