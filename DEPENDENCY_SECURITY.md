@@ -1,17 +1,17 @@
 # Reproducible dependencies
 
-The Rust build requires Rust 1.95+ and a sibling checkout of our Burn fork. Burn is
+The Rust build requires Rust 1.95+ and a checkout of our Burn fork in `../../forks/burn`. Burn is
 deliberately pinned to `=0.23.0-pre.4`: a caret prerelease constraint can select a
 later release and silently leave the local patch unused. `Cargo.lock` is tracked for
 reproducible CLI builds. Use `--locked`; library consumers need their own lockfile.
 
 ## Prepare a fresh checkout
 
-From the YOLO repository, with the sibling destination directory absent:
+From the YOLO repository, with the destination directory `../../forks/burn` absent:
 
 ```sh
-git clone https://github.com/mahogny/burn.git ../burn
-git -C ../burn checkout 8d15ad1dbd38d0035432b9c02fb5031f841a8623
+git clone https://github.com/mahogny/burn.git ../../forks/burn
+git -C ../../forks/burn checkout 8d15ad1dbd38d0035432b9c02fb5031f841a8623
 cargo check --locked --all-targets
 cargo audit --file Cargo.lock
 ```
