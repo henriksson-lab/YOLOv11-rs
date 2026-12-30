@@ -6,6 +6,7 @@ YOLOv11 object detection implemented in Rust using the [Candle](https://github.c
 
 Based on the PyTorch re-implementation in [YOLOv11-pt](https://github.com/jahongir7174/YOLOv11-pt).
 
+* 2026-12-30: Update dependencies. The Burn fork is now fetched from [GitHub](https://github.com/mahogny/burn), so no local checkout is needed
 * 2026-09-26: Work on improving training etc
 * 2026-08-23: Update to latest Burn. Currently linked my own fork; will fix once PRs accepted
 * 2026-07-03: File-by-file audit done. Seems promising but need to update my CUDA and do deeper testing
@@ -297,17 +298,6 @@ COCO/
 | Medium | `yolo_v11_m` |
 | Large | `yolo_v11_l` |
 | XLarge | `yolo_v11_x` |
-
-## Project Structure
-
-```
-src/
-    model/     Model architecture, loss, NMS, metrics
-    data/      Dataset loading, augmentations, image preprocessing
-    train/     Training loop, evaluation, EMA, LR scheduling
-    main.rs    CLI with train/test subcommands
-    lib.rs     Library entry point
-```
 
 ## Training Details
 

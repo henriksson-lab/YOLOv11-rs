@@ -21,12 +21,12 @@ rand_distr = "0.4"
 bincode = "1"
 rayon = "1"
 clap = { version = "4", features = ["derive"] }
-indicatif = "0.17"
+indicatif = "0.18"
 csv = "1"
 zune-jpeg = "0.5"
 
 [patch.crates-io]
-# Use our Burn fork in `../../forks` (`main`): upstream plus the few
-# changes we still carry.
-burn = { path = "../../forks/burn/crates/burn" }
-burn-store = { path = "../../forks/burn/crates/burn-store" }
+# Use our Burn fork on GitHub (`main`), pinned to a revision: upstream plus the
+# few changes we still carry.
+burn = { git = "https://github.com/mahogny/burn.git", rev = "8d15ad1dbd38d0035432b9c02fb5031f841a8623" }
+burn-store = { git = "https://github.com/mahogny/burn.git", rev = "8d15ad1dbd38d0035432b9c02fb5031f841a8623" }

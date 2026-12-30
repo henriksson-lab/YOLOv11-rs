@@ -1,20 +1,27 @@
 # Reproducible dependencies
 
-The Rust build requires Rust 1.95+ and a checkout of our Burn fork in `../../forks/burn`. Burn is
+The Rust build requires Rust 1.95+. Cargo fetches our Burn fork from
+<https://github.com/mahogny/burn> at the revision pinned in `Cargo.toml`, so no local
+checkout is needed. To move to a newer fork revision, change both `rev` values. Burn is
 deliberately pinned to `=0.23.0-pre.4`: a caret prerelease constraint can select a
 later release and silently leave the local patch unused. `Cargo.lock` is tracked for
 reproducible CLI builds. Use `--locked`; library consumers need their own lockfile.
 
 ## Prepare a fresh checkout
 
-From the YOLO repository, with the destination directory `../../forks/burn` absent:
-
 ```sh
-git clone https://github.com/mahogny/burn.git ../../forks/burn
-git -C ../../forks/burn checkout 8d15ad1dbd38d0035432b9c02fb5031f841a8623
 cargo check --locked --all-targets
 cargo audit --file Cargo.lock
 ```
+
+## Changes on 2026-12-30
+
+- The Burn fork now comes from GitHub instead of `../../forks/burn`, at the same revision.
+- Updated all semver-compatible dependencies, and `indicatif` to 0.18, which drops the
+  unmaintained `number_prefix`.
+
+The lockfile audits with zero vulnerabilities on 2026-12-30. Warnings remain for
+unmaintained packages (bincode, chrono, paste, unsafe-libyaml).
 
 ## Changes on 2026-12-29
 
@@ -26,15 +33,10 @@ cargo audit --file Cargo.lock
 - `llvm-sys` must stay at 231.0.1: 231.0.6 hides functions that `pliron-llvm` 0.20
   needs, which breaks CUDA builds. Our Burn fork pins it.
 
-The lockfile audits with zero vulnerabilities on 2026-12-29. Warnings remain for
-unmaintained packages (bincode, chrono, number_prefix, paste, unsafe-libyaml) and
-yanked releases (pin-project-lite, serde, serde_core, serde_derive).
-
 ## Applications consuming YOLO
 
 Cargo ignores dependency-level `[patch]` tables. The application must repeat the
-Burn and Burn Store patches from this manifest in its own workspace root, for
-example with `git = "https://github.com/mahogny/burn.git"` and the revision above.
+Burn and Burn Store patches from this manifest in its own workspace root.
 
 Applications that pin an earlier YOLO revision are unaffected by this update, and
 do not get its dependency fixes until they move their pins.
